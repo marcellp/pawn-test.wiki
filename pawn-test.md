@@ -37,7 +37,7 @@ with a single test function:
 
     public TestAnswer()
     {
-        return PawnTest_Assert( AddOneToX(5) == 6, "Error: AddOneToX(5) != 6" );
+        return PawnTest_Assert( AddOneToX(5) == 6, "5+1 != 6" );
     }
 
 You can execute this test immediately:
@@ -47,4 +47,55 @@ You can execute this test immediately:
     [       OK ]	test "TestAnswer" (0 ms, 0.000 s in total).
     [==========]	test suite "AddOneToX unit test" (#0) finished, 1 test(s) ran.
     [  PASSED  ]	1 test(s).
+    [==========]	testing stopped.
+
+Failures
+--------
+
+Let's create a test chase that will fail. Just to demonstrate how you can
+add multiple test cases to your test suite, we'll create a test case
+that *will* pass:
+
+    #include <a_samp>
+    #include <pawn-test/pawn-test>
+
+    forward TestAnswer1();
+    forward TestAnswer2();
+
+    main()
+    {
+        new TestSuite = PawnTest_InitSuite("ReturnFirstChar unit test");
+
+        PawnTest_AddCase(TestSuite, "TestAnswer1");
+        PawnTest_AddCase(TestSuite, "TestAnswer2");
+        PawnTest_Run(TestSuite);
+
+        PawnTest_DestroySuite(TestSuite);
+    }
+
+    ReturnFirstChar(str[])
+    {
+        return str[0];
+    }
+
+    public TestAnswer1()
+    {
+        return PawnTest_Assert( ReturnFirstChar("foo") == 'f', "\"foo\"[0] = 'f'" );
+    }
+
+    public TestAnswer2()
+    {
+        return PawnTest_Assert( ReturnFirstChar("bar") == 'f', "\"bar\"[0] = 'f'" );
+    }
+
+This will give you the following output:
+
+    [==========]	running test suite "ReturnFirstChar unit test" w/ 2 test case(s)...
+    [ RUN      ]	test "TestAnswer1" (50%)
+    [       OK ]	test "TestAnswer1" (0 ms, 0.001 s in total).
+    [ RUN      ]	test "TestAnswer2" (100%)
+                    assertion ""bar"[0] = 'f'" failed.
+    [     FAIL ]	test "TestAnswer2" (1 ms, 0.005 s in total).
+    [==========]	test suite "ReturnFirstChar unit test" (#0) finished, 2 test(s) ran.
+    [  FAILED  ]	1/2 test(s) failed.
     [==========]	testing stopped.
