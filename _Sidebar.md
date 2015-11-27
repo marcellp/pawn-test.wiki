@@ -1,2 +1,8 @@
 * **Basics**
-  * [[Getting Started|Basics:-Getting-started]]
+  * [[Getting started|Basics:-Getting-started]]
+
+***
+
+* **Alapok**
+  * [[Kezdeti lépések|Alapok:-Kezdeti-lépések]]
+
