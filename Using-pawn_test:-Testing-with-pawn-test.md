@@ -26,10 +26,10 @@ the test runner will display `???` instead of `PASS` in the output.
 Assertions
 ----------
 
-pawn-test supports two types of assertion. The `PawnTest_Assert()`
-function takes a boolean expression and returns
-`PAWNTEST_CASE_PASSED` if the expression evaluates to `true`
-and `PAWNTEST_CASE_FAILED` if the expression evaluates to
+Assertions are the most important part of any testing framework.
+The `PawnTest_Assert()` function takes a boolean expression and
+returns `PAWNTEST_CASE_PASSED` if the expression evaluates to
+`true` and `PAWNTEST_CASE_FAILED` if the expression evaluates to
 `false`. If the assertion fails, a message gets displayed
 when the test case is run.
 
