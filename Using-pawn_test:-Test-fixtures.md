@@ -26,10 +26,11 @@ added to a suite using `PawnTest_SetSetup()` and `PawnTest_SetTeardown()`.
 These functions need not be specific to one test suite: the ID of the
 test suite is passed to them when they're run by pawn-test.
 
-pawn-test can also deal with errors in fixtures. Setup and teardown functions
-are expected to return with either `PAWNTEST_SETUP_SUCCESSFUL`/
-`PAWNTEST_TEARDOWN_SUCCESSFUL` or `PAWNTEST_SETUP_FAILED`/
-`PAWNTEST_TEARDOWN_FAILED`.
+pawn-test can also deal with errors in fixtures. The return values
+`PAWNTEST_SETUP_SUCCESSFUL`/ `PAWNTEST_TEARDOWN_SUCCESSFUL`
+and `PAWNTEST_SETUP_FAILED`/`PAWNTEST_TEARDOWN_FAILED` are used by
+pawn-test to determine whether the test environment was successfully
+created/destroyed.
 
 If the setup or the teardown process fails, the test run will be stopped by
 pawn-test.
