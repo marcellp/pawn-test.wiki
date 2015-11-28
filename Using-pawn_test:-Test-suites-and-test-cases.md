@@ -44,11 +44,50 @@ an *instance* of that test case in the given *test suite*.
 
 These two IDs are used to uniquely identify a test. They can
 be referenced by test functions when they're called by the
-test runner.
+test runner. Let's write a piece of code that utilizes this
+feature:
+
+    new TestSuite, TestSuite1;
 
     forward Test1(suiteid, caseid);
-    public Test1(suiteid, caseid)
+
+    public Test1( suiteid, caseid )
     {
-        printf("Test1 was called by suite #%d. It is case #%d in that suite.", suiteid, caseid);
-        return PAWNTEST_CASE_PASSED;
+        return PawnTest_Assert( suiteid == TestSuite, "suiteid != TestSuite" );
     }
+
+    main()
+    {
+        TestSuite = PawnTest_InitSuite("A random test suite.");
+        TestSuite1 = PawnTest_InitSuite("Another random test suite.");
+
+        PawnTest_AddCase(TestSuite, "Test1");
+        PawnTest_AddCase(TestSuite1, "Test1");
+        
+        PawnTest_Run(TestSuite);
+        PawnTest_Run(TestSuite1);
+        
+        PawnTest_DestroySuite(TestSuite);
+        PawnTest_DestroySuite(TestSuite1);
+    }
+
+Let's run this program:
+
+    [==========] running test suite "A random test suite." w/ 1 test case(s)...
+    [ RUN      ] test "Test1" (100%)
+    [       OK ] test "Test1" (0 ms, 0.001 s in total).
+    [==========] test suite "A random test suite." (#0) finished, 1 test(s) ran.
+    [  PASSED  ] 1 test(s).
+    [==========] testing stopped.
+
+    [==========] running test suite "Another random test suite." w/ 1 test case(s)...
+    [ RUN      ] test "Test1" (100%)
+                 assertion "suiteid != TestSuite" failed.
+    [     FAIL ] test "Test1" (1 ms, 0.001 s in total).
+    [==========] test suite "Another random test suite." (#1) finished, 1 test(s) ran.
+    [  FAILED  ] 1/1 test(s) failed.
+    [==========] testing stopped.
+
+Our test case only failed when it was called by
+"Another Random Test Suite." (`TestSuite1`). This is the primary method of
+parametrization in pawn-test.
