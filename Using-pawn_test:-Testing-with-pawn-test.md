@@ -94,7 +94,7 @@ pattern used:
     [     FAIL ] test "Test_ok" (1 ms, 0.002 s in total).
     [ RUN      ] test "Test_ternary" (100%)
                  assertion "true == true" failed.
-    [     FAIL ] test "Test2" (0 ms, 0.004 s in total).
+    [     FAIL ] test "Test_ternary" (0 ms, 0.004 s in total).
     [==========] test suite "PawnTest_AssertEx() test" (#0) finished, 2 test(s) ran.
     [  FAILED  ] 2/2 test(s) failed.
     [==========] testing stopped.
