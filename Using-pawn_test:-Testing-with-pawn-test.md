@@ -23,8 +23,8 @@ If the test case does not return with a value, it is counted as a failure.
 If the return value is different from these, it's counted as a pass but
 the test runner will display `???` instead of `PASS` in the output.
 
-Assertion
----------
+Assertions
+----------
 
 pawn-test supports two types of assertion. The `PawnTest_Assert()`
 function takes a boolean expression and returns
