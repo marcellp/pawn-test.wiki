@@ -70,3 +70,9 @@ This code, when run, produces the following output:
     [==========] testing stopped.
 
 Our test case failed because the test function did not return 7.
+
+Check the version of pawn-test
+------------------------------
+
+The `PAWNTEST_VERSION` constant contains the version of the
+pawn-test environment you're running.
