@@ -15,7 +15,7 @@ Test suites
 
 A test suite is a necessary component in pawn-test: every test case
 has to be in a test suite. A test suite is initialized using
-`PawnTest_InitSuite()`. This function returns with suite ID that
+`PawnTest_InitSuite()`. This function returns with the suite ID that
 is used by other API functions:
 
     new TestSuite = PawnTest_InitSuite("Test suite API test");
