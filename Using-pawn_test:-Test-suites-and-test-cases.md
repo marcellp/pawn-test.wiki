@@ -39,7 +39,7 @@ has to be forwarded.
 
     PawnTest_AddCase(TestSuite, "Test1");
 
-This returns with another ID, which is then used to refer to
+This returns another ID, which is then used to refer to
 an *instance* of that test case in the given *test suite*.
 
 These two IDs are used to uniquely identify a test. They can
